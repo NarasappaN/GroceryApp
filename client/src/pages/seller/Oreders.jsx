@@ -9,6 +9,7 @@ const Oreders = () => {
   const fetchOrders = async () => {
     setOrders(dummyOrders);
   };
+  
   useEffect(() => {
     fetchOrders();
   }, []);
