@@ -1,4 +1,4 @@
-import mongoose, { Types } from "mongoose";
+import mongoose from "mongoose";
 
 const UserSchema = new mongoose.Schema(
   {
@@ -7,9 +7,9 @@ const UserSchema = new mongoose.Schema(
     password: { type: String, required: true },
     cartItems: { type: Object, default: {} },
   },
-  {
-    timestamps: true,
-  },
+
+  { minimize: false, timestamps: true },
 );
+
 
 export default mongoose.model("User", UserSchema);

@@ -1,13 +1,18 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
+import dns from "dns";
 
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 const connectDB = async () => {
- try {
-    mongoose.connection.on('connected',() => { console.log('Database connected') })
- const connect = await mongoose.connect(`${process.env.MONGO_URI}/greencart`)
-console.log("monogDB connected successfully");
-} catch (error) {
- console.error(error.message);
-}
+  try {
+   
+    const conn = await mongoose.connect(process.env.MONGODB_URI);
+
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error("Error connecting to MongoDB:", error);
+    process.exit(1);
+  }
 };
-export  default connectDB;
+
+export default connectDB;
