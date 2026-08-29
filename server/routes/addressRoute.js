@@ -1,6 +1,6 @@
 import express from "express";
 import authUser from "../middlewares/authUser.js";
-import { addAddress } from "../controllers/addressController";
+import { addAddress } from "../controllers/addressController.js";
 
 const addressRouter = express.Router()
 
