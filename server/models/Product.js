@@ -5,7 +5,7 @@ const productSchema = new mongoose.Schema(
     name: { type: String, required: true },
     description: { type: Array, required: true },
     price: { type: Number, required: true },
-    offerrPrice: { type: Array, required: true },
+    offerPrice: { type: Array, required: true },
     image: { type: Array, required: true },
     category: { type: Array, required: true },
     inStock: {

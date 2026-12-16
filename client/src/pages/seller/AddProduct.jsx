@@ -4,7 +4,9 @@ import { addProduct } from "../../services/productService";
 import toast from "react-hot-toast";
 import { useAppContext } from "../../context/AppContext.jsx";
 
-const AddProduct = () => {
+const AddProduct = () =>
+{
+  const { fetchProducts } = useAppContext();
   const [loading, setLoading] = useState(false);
   const [files, setFiles] = useState([]);
   const [name, setName] = useState("");
@@ -40,7 +42,7 @@ const AddProduct = () => {
       const data = await addProduct(formData);
       if (data.success) {
         toast.success(data.message);
-
+await fetchProducts();
         setName("");
         setDescription("");
         setCategory("");
@@ -176,7 +178,7 @@ const AddProduct = () => {
         </div>
         <button
           className="px-8 py-2.5 bg-primary text-white font-medium rounded"
-          n
+          
           type="submit"
           disabled={loading}
         >
