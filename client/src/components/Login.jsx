@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useAppContext } from "../context/AppContext";
 
 const Login = () => {
-  const { setShowUserLogin ,setUser} = useAppContext();
+  const { setShowUserLogin, login, register } = useAppContext();
   const [state, setState] = useState("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -10,12 +10,25 @@ const Login = () => {
 
   const onSubmitHandler = async (event) => {
     event.preventDefault();
-    setUser({
-        email:"test@test.dev",
-        name:"Raj"
-    })
-    setShowUserLogin(false)
 
+    try {
+      let result;
+
+      if (state === "register") {
+        result = await register({ name, email, password });
+      } else {
+        result = await login({ email, password });
+      }
+
+      if (result?.success) {
+        setShowUserLogin(false);
+        setName("");
+        setEmail("");
+        setPassword("");
+      }
+    } catch (error) {
+      console.error("Authentication error:", error);
+    }
   };
 
   return (

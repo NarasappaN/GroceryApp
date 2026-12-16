@@ -1,4 +1,4 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
 
 const productSchema = new mongoose.Schema(
   {
@@ -8,7 +8,11 @@ const productSchema = new mongoose.Schema(
     offerrPrice: { type: Array, required: true },
     image: { type: Array, required: true },
     category: { type: Array, required: true },
-    inStock: { type: Boolean, required: true },
+    inStock: {
+      type: Boolean,
+      required: true,
+      default: true,
+    },
   },
   { timestamps: true },
 );

@@ -1,16 +1,62 @@
 import React, { useState } from "react";
-import { assets , categories } from "../../assets/assets";
+import { assets, categories } from "../../assets/assets.js";
+import { addProduct } from "../../services/productService";
+import toast from "react-hot-toast";
+import { useAppContext } from "../../context/AppContext.jsx";
 
 const AddProduct = () => {
+  const [loading, setLoading] = useState(false);
   const [files, setFiles] = useState([]);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [price, setPrice] = useState("");
   const [offerPrice, setOfferPrice] = useState("");
+
   const onSubmitHandler = async (e) => {
-    e.preventDefault();
+    try {
+      e.preventDefault();
+      if (loading) return;
+
+      setLoading(true);
+
+      const productData = {
+        name,
+        description: description.split("\n"),
+        category,
+        price: Number(price),
+        offerPrice: Number(offerPrice),
+        inStock: true,
+      };
+
+      const formData = new FormData();
+
+      formData.append("productData", JSON.stringify(productData));
+
+      for (let i = 0; i < files.length; i++) {
+        formData.append("images", files[i]);
+      }
+
+      const data = await addProduct(formData);
+      if (data.success) {
+        toast.success(data.message);
+
+        setName("");
+        setDescription("");
+        setCategory("");
+        setPrice("");
+        setOfferPrice("");
+        setFiles([]);
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setLoading(false);
+    }
   };
+
   return (
     <div className="no-scrollbar flex-1 h-[95vh] overflow-y-scroll flex flex-col justify-between">
       <form
@@ -91,7 +137,7 @@ const AddProduct = () => {
             className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40"
           >
             <option value="">Select Category</option>
-            {categories.map((item, idx) => (
+            {categories?.map((item, idx) => (
               <option key={idx} value={item.path}>
                 {item.path}
               </option>
@@ -128,8 +174,13 @@ const AddProduct = () => {
             />
           </div>
         </div>
-        <button className="px-8 py-2.5 bg-primary text-white font-medium rounded">
-          ADD
+        <button
+          className="px-8 py-2.5 bg-primary text-white font-medium rounded"
+          n
+          type="submit"
+          disabled={loading}
+        >
+          {loading ? "Adding..." : "ADD"}
         </button>
       </form>
     </div>

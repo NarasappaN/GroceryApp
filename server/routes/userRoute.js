@@ -7,6 +7,6 @@ const router = Router();
 router.post("/register", register);
 router.post("/login", login);
 router.get("/is-auth", authUser,isAuth);
-router.get("/logout",authUser, logout);
+router.get("/logout", logout);
 
 export default router;

@@ -4,7 +4,7 @@ import { assets } from "../../assets/assets";
 import { Link, NavLink, Outlet } from "react-router-dom";
 
 const SellerLayout = () => {
-  const { setIsSeller } = useAppContext();
+  const {  sellerLogout } = useAppContext();
 
   const sidebarLinks = [
     { name: "Add Product", path: "/seller", icon: assets.add_icon },
@@ -16,9 +16,7 @@ const SellerLayout = () => {
     { name: "Orders", path: "/seller/orders", icon: assets.order_icon },
   ];
 
-  const logout = async () => {
-    setIsSeller(false);
-  };
+ 
 
   return (
     <>
@@ -34,7 +32,7 @@ const SellerLayout = () => {
         <div className="flex items-center gap-5 text-gray-500">
           <p>Hi! Admin</p>
           <button
-            onClick={logout}
+            onClick={sellerLogout}
             className="border rounded-full text-sm px-4 py-1"
           >
             Logout
@@ -55,7 +53,7 @@ const SellerLayout = () => {
                                 : "hover:bg-gray-100/90 border-white text-gray-700"
                             }`}
             >
-              <img src={item.icon} alt=""  className=" w-7 h-7"/>
+              <img src={item.icon} alt="" className=" w-7 h-7" />
               <p className="md:block hidden text-center">{item.name}</p>
             </NavLink>
           ))}
